@@ -1,0 +1,38 @@
+<div class="card hero-card">
+  <h1>RecipeShare</h1>
+  <p class="muted">Browse recipes from the community and share your own favorites.</p>
+</div>
+
+<div class="section-header">
+  <div>
+    <h2>Featured Recipes</h2>
+    <p class="muted">Top-rated and recent recipes from the community.</p>
+  </div>
+  <a class="pill" href="/recipes">View all</a>
+</div>
+
+{{#if recipes.length}}
+  <div class="grid">
+    {{#each recipes}}
+      <div class="card">
+        <h3><a href="/recipes/{{id}}">{{title}}</a></h3>
+        <p class="muted">By <a href="/users/{{user_id}}">{{username}}</a></p>
+
+        {{#if description}}
+          <p>{{description}}</p>
+        {{else}}
+          <p class="muted">No description provided.</p>
+        {{/if}}
+
+        <div class="badges">
+          <span class="badge">⭐ {{avg_rating}}</span>
+          <span class="badge">{{rating_count}} ratings</span>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  <div class="card">
+    <p class="muted">No recipes yet.</p>
+  </div>
+{{/if}}

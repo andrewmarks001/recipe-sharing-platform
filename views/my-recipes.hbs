@@ -1,0 +1,33 @@
+<div class="card">
+  <h1>My Recipes</h1>
+  <p class="muted">Recipes you’ve posted.</p>
+
+  <div class="section-actions">
+    <a class="btn" href="/recipes/new">+ New Recipe</a>
+  </div>
+</div>
+
+<div class="page-spacer"></div>
+
+{{#if recipes.length}}
+  <div class="grid">
+    {{#each recipes}}
+      <div class="card">
+        <h3><a href="/recipes/{{id}}">{{title}}</a></h3>
+        <p class="muted">Updated: {{formatDate updated_at}}</p>
+
+        <div class="section-actions">
+          <a class="btn btn-ghost" href="/recipes/{{id}}/edit">Edit</a>
+          <form method="POST" action="/recipes/{{id}}/delete">
+            <button class="btn btn-danger" type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  <div class="card">
+    <p class="muted">You haven’t posted anything yet.</p>
+    <a class="btn" href="/recipes/new">Create your first recipe</a>
+  </div>
+{{/if}}

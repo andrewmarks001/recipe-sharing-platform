@@ -1,0 +1,42 @@
+<div class="card">
+  <h1>New Recipe</h1>
+  <p class="muted">Fields marked * are required.</p>
+
+  {{#if error}}
+    <div class="flash">{{error}}</div>
+  {{/if}}
+
+  <form method="POST" action="/recipes">
+    <label>Title *</label>
+    <input name="title" value="{{form.title}}" required />
+
+    <label>Description</label>
+    <textarea name="description">{{form.description}}</textarea>
+
+    <label>Ingredients *</label>
+    <textarea name="ingredients" required>{{form.ingredients}}</textarea>
+
+    <label>Instructions *</label>
+    <textarea name="instructions" required>{{form.instructions}}</textarea>
+
+    <div class="form-row">
+      <div>
+        <label>Prep time (min)</label>
+        <input type="number" name="prep_time" value="{{form.prep_time}}" min="0" />
+      </div>
+      <div>
+        <label>Cook time (min)</label>
+        <input type="number" name="cook_time" value="{{form.cook_time}}" min="0" />
+      </div>
+      <div>
+        <label>Servings</label>
+        <input type="number" name="servings" value="{{form.servings}}" min="0" />
+      </div>
+    </div>
+
+    <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn" type="submit">Create Recipe</button>
+      <a class="btn btn-ghost" href="/recipes">Cancel</a>
+    </div>
+  </form>
+</div>

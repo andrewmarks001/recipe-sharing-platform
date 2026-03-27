@@ -1,0 +1,48 @@
+<div class="card">
+  <h1>Browse Recipes</h1>
+  <p class="muted">Search by title or ingredients. Click a recipe to view details.</p>
+
+  <form class="search" method="GET" action="/recipes">
+    <input name="search" placeholder="Search recipes..." value="{{search}}" />
+    <button class="btn" type="submit">Search</button>
+  </form>
+
+  {{#if user}}
+    <div class="section-actions">
+      <a class="btn" href="/recipes/new">+ New Recipe</a>
+    </div>
+  {{/if}}
+</div>
+
+<div class="page-spacer"></div>
+
+{{#if recipes.length}}
+  <div class="grid">
+    {{#each recipes}}
+      <div class="card">
+        <h3><a href="/recipes/{{id}}">{{title}}</a></h3>
+        <p class="muted">
+          By <a href="/users/{{user_id}}">{{username}}</a>
+        </p>
+
+        {{#if description}}
+          <p>{{description}}</p>
+        {{else}}
+          <p class="muted">No description provided.</p>
+        {{/if}}
+
+        <div class="badges">
+          <span class="badge">⭐ {{avg_rating}}</span>
+          <span class="badge">{{rating_count}} ratings</span>
+          <span class="badge">❤️ {{favorite_count}}</span>
+          {{#if prep_time}}<span class="badge">Prep: {{prep_time}} min</span>{{/if}}
+          {{#if cook_time}}<span class="badge">Cook: {{cook_time}} min</span>{{/if}}
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  <div class="card">
+    <p>No recipes found.</p>
+  </div>
+{{/if}}

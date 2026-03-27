@@ -1,0 +1,29 @@
+<div class="card">
+  <h1>{{profile.username}}</h1>
+  <p class="muted">Joined: {{formatDate profile.created_at}}</p>
+
+  <div class="badges">
+    <span class="badge">{{recipes.length}} recipes</span>
+  </div>
+</div>
+
+<div class="page-spacer"></div>
+
+<div class="card">
+  <h2>Recipes by {{profile.username}}</h2>
+
+  {{#if recipes.length}}
+    <ul class="stack plain-list">
+      {{#each recipes}}
+        <li class="card flat-card">
+          <h3 class="tight-heading">
+            <a href="/recipes/{{id}}">{{title}}</a>
+          </h3>
+          <p class="muted compact-text">Updated: {{formatDate updated_at}}</p>
+        </li>
+      {{/each}}
+    </ul>
+  {{else}}
+    <p class="muted">No recipes yet.</p>
+  {{/if}}
+</div>

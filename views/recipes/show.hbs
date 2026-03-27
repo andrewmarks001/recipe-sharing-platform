@@ -1,0 +1,87 @@
+<div class="card">
+  <h1>{{recipe.title}}</h1>
+
+  <p class="muted">
+    By <a href="/users/{{recipe.user_id}}">{{recipe.username}}</a>
+    • Created {{formatDate recipe.created_at}}
+    • Updated {{formatDate recipe.updated_at}}
+  </p>
+
+  {{#if recipe.description}}
+    <p>{{recipe.description}}</p>
+  {{/if}}
+
+  <div class="badges">
+    <span class="badge">⭐ {{recipe.avg_rating}} avg</span>
+    <span class="badge">{{recipe.rating_count}} ratings</span>
+    <span class="badge">❤️ {{recipe.favorite_count}} favorites</span>
+    {{#if recipe.prep_time}}<span class="badge">Prep: {{recipe.prep_time}} min</span>{{/if}}
+    {{#if recipe.cook_time}}<span class="badge">Cook: {{recipe.cook_time}} min</span>{{/if}}
+    {{#if recipe.servings}}<span class="badge">Serves: {{recipe.servings}}</span>{{/if}}
+  </div>
+
+  {{#if isOwner}}
+    <div class="section-actions">
+      <a class="btn" href="/recipes/{{recipe.id}}/edit">Edit</a>
+      <form method="POST" action="/recipes/{{recipe.id}}/delete">
+        <button class="btn btn-danger" type="submit">Delete</button>
+      </form>
+    </div>
+  {{/if}}
+</div>
+
+<div class="page-spacer"></div>
+
+<div class="detail-grid">
+  <div class="card">
+    <h2>Ingredients</h2>
+    <pre class="pre">{{recipe.ingredients}}</pre>
+  </div>
+
+  <div class="card">
+    <h2>Instructions</h2>
+    <pre class="pre">{{recipe.instructions}}</pre>
+  </div>
+</div>
+
+{{#if user}}
+  <div class="page-spacer"></div>
+
+  <div class="card">
+    <h2>Your actions</h2>
+
+    <div class="stack">
+      <div>
+        <h3>Rate this recipe</h3>
+        <p class="muted">You can rate 1–5 stars and update it anytime.</p>
+        <form method="POST" action="/recipes/{{recipe.id}}/rate" class="inline-form">
+          <select name="rating" class="rating-select">
+            <option value="1" {{#if (eq myRating 1)}}selected{{/if}}>1</option>
+            <option value="2" {{#if (eq myRating 2)}}selected{{/if}}>2</option>
+            <option value="3" {{#if (eq myRating 3)}}selected{{/if}}>3</option>
+            <option value="4" {{#if (eq myRating 4)}}selected{{/if}}>4</option>
+            <option value="5" {{#if (eq myRating 5)}}selected{{/if}}>5</option>
+          </select>
+          <button class="btn" type="submit">Save Rating</button>
+          {{#if myRating}}
+            <span class="muted">Current: {{myRating}}</span>
+          {{else}}
+            <span class="muted">Not rated yet</span>
+          {{/if}}
+        </form>
+      </div>
+
+      <div>
+        <h3>Favorite</h3>
+        <p class="muted">Save recipes you like so you can find them later.</p>
+        <form method="POST" action="/recipes/{{recipe.id}}/favorite">
+          {{#if favorited}}
+            <button class="btn btn-ghost" type="submit">❤️ Unfavorite</button>
+          {{else}}
+            <button class="btn" type="submit">♡ Add to Favorites</button>
+          {{/if}}
+        </form>
+      </div>
+    </div>
+  </div>
+{{/if}}
